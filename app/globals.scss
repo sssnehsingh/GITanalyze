@@ -8,7 +8,7 @@
 
 @layer base {
     body {
-        @apply min-h-screen bg-gray-900 text-gray-200;
+        @apply min-h-screen bg-sky-50 text-slate-800;
         font-family: Nunito, Arial, Helvetica, sans-serif;
         // font-family: Ubuntu, Arial, Helvetica, sans-serif;
     }
@@ -16,41 +16,36 @@
 
 @layer components {
     .btn {
-        @apply flex items-center justify-center gap-2 rounded-full border border-gray-600 bg-gray-700/50 px-6 py-1 text-lg transition-all;
+        @apply flex items-center justify-center gap-2 rounded-full border border-sky-300 bg-sky-100 px-6 py-1 text-lg text-sky-900 transition-all;
 
         &:hover {
-            @apply bg-gray-600;
+            @apply bg-sky-200 border-sky-400;
         }
     }
 
     .box {
-        @apply cursor-pointer rounded border border-gray-600 select-none bg-gray-700/25 px-3 py-2 text-center shadow-md shadow-gray-900 transition-all duration-300;
+        @apply cursor-pointer rounded border border-sky-200 select-none bg-white px-3 py-2 text-center text-slate-800 shadow-md shadow-sky-200/60 transition-all duration-300;
 
         &:hover {
-            @apply md:scale-105  border-gray-400 bg-gray-700 shadow-lg shadow-gray-950;
+            @apply md:scale-105 border-sky-400 bg-sky-50 shadow-lg shadow-sky-300/60;
         }
     }
 }
 
 .background {
     --tw-bg-opacity: 1;
-    // background-color: rgb(9 9 11 / var(--tw-bg-opacity));
-    // background-image: radial-gradient(ellipse 80% 80% at 50% -20%, rgba(120, 119, 198, 0.3), hsla(0, 0%, 100%, 0));
-    background-image: radial-gradient(ellipse 80% 80% at 50% -20%, rgba(255, 255, 255, 0.13), hsla(0, 0%, 100%, 0));
+    background-image: radial-gradient(ellipse 80% 80% at 50% -20%, rgba(56, 189, 248, 0.25), hsla(0, 0%, 100%, 0));
 }
 
 .text-gradient {
-    // background-clip: text;
-    // color: transparent;
-    // background-image: linear-gradient(to bottom, #e5e5e5, #737373);
-    @apply bg-gradient-to-b from-white to-gray-400 bg-clip-text text-transparent;
+    @apply bg-gradient-to-b from-sky-700 to-sky-400 bg-clip-text text-transparent;
 }
 
 #resume {
-    @apply mx-auto w-full max-w-screen-md space-y-5 rounded-xl border border-gray-600 bg-gray-900 p-4 shadow-md shadow-gray-950;
+    @apply mx-auto w-full max-w-screen-md space-y-5 rounded-xl border border-sky-200 bg-white/90 p-4 shadow-md shadow-sky-200/70;
 
     & > div {
-        @apply rounded-lg bg-gray-800 px-8 py-6 shadow-xl shadow-gray-900;
+        @apply rounded-lg bg-sky-50/70 px-8 py-6 shadow-md shadow-sky-100;
 
         & > h3 {
             @apply text-2xl font-semibold;
@@ -60,21 +55,21 @@
 }
 
 .level {
-    @apply h-2 w-full cursor-pointer transition-all hover:scale-125 hover:border hover:border-white lg:h-3 lg:rounded-[1px];
+    @apply h-2 w-full cursor-pointer transition-all hover:scale-125 hover:border hover:border-sky-600 lg:h-3 lg:rounded-[1px];
     &-NONE {
-        @apply border border-gray-600 bg-gray-800;
+        @apply border border-sky-200 bg-sky-100;
     }
 
     &-FIRST_QUARTILE {
-        @apply bg-gray-600;
+        @apply bg-sky-200;
     }
     &-SECOND_QUARTILE {
-        @apply bg-gray-400;
+        @apply bg-sky-400;
     }
     &-THIRD_QUARTILE {
-        @apply bg-gray-200;
+        @apply bg-sky-500;
     }
     &-FOURTH_QUARTILE {
-        @apply bg-white;
+        @apply bg-sky-700;
     }
 }
