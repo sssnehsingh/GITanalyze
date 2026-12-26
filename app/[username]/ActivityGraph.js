@@ -1,21 +1,23 @@
 'use client';
 
 import GridContainer from '@/components/GridContainer';
-import { Bar, Line } from 'react-chartjs-2';
+import { Line } from 'react-chartjs-2';
 
 const graphConfig = {
-    hoverBackgroundColor: 'rgba(256, 256, 256, 0.8)',
-    borderColor: 'rgba(256, 256, 256, 0.6)',
+    hoverBackgroundColor: 'rgba(22, 163, 74, 0.9)',
+    borderColor: 'rgba(22, 163, 74, 1)',
+    pointBackgroundColor: '#ffffff',
+    pointBorderColor: 'rgba(22, 163, 74, 1)',
+    pointHoverBackgroundColor: 'rgba(22, 163, 74, 1)',
     borderWidth: 2,
     label: 'Commits',
     tension: 0.3,
     fill: true,
-    backgroundColor: 'rgba(256, 256, 256, 0.1)',
     backgroundColor: context => {
         const ctx = context.chart.ctx;
         const gradient = ctx.createLinearGradient(0, 0, 0, 250);
-        gradient.addColorStop(0, 'rgba(256, 256, 256,0.4)');
-        gradient.addColorStop(1, 'rgba(256, 256, 256,0)');
+        gradient.addColorStop(0, 'rgba(34, 197, 94, 0.35)');
+        gradient.addColorStop(1, 'rgba(34, 197, 94, 0)');
         return gradient;
     },
 };
@@ -26,7 +28,24 @@ const graphOptions = {
         mode: 'index',
         intersect: false,
     },
+    scales: {
+        x: {
+            ticks: { color: '#475569' },
+            grid: { color: 'rgba(148, 163, 184, 0.15)' },
+        },
+        y: {
+            ticks: { color: '#475569' },
+            grid: { color: 'rgba(148, 163, 184, 0.25)' },
+        },
+    },
 };
+
+const titleOptions = text => ({
+    display: true,
+    text,
+    color: '#14532d',
+    font: { size: 14, weight: 'bold' },
+});
 
 const ActivityGraph = ({ activity }) => {
     const monthlyActivity = activity.reduce((acc, curr) => {
@@ -43,7 +62,6 @@ const ActivityGraph = ({ activity }) => {
         return acc;
     }, []);
 
-    // last 30 days
     const lastMonthActivity = activity.slice(-30).reduce((acc, curr) => {
         const day = new Date(curr.date).toLocaleString('default', { month: 'short', day: '2-digit' });
         if (!acc[day]) acc[day] = 0;
@@ -59,12 +77,10 @@ const ActivityGraph = ({ activity }) => {
             <div>
                 <Line
                     options={{
-                        plugins: {
-                            title: {
-                                text: 'Monthly Activity (1 year)',
-                            },
-                        },
                         ...graphOptions,
+                        plugins: {
+                            title: titleOptions('Monthly Activity (1 year)'),
+                        },
                     }}
                     data={{
                         labels: Object.keys(monthlyActivity),
@@ -79,14 +95,10 @@ const ActivityGraph = ({ activity }) => {
             </div>
             <div>
                 <Line
-                    title="Activity Graph"
                     options={{
                         ...graphOptions,
-
                         plugins: {
-                            title: {
-                                text: 'Weekly Frequency (1 year)',
-                            },
+                            title: titleOptions('Weekly Frequency (1 year)'),
                         },
                     }}
                     data={{
@@ -105,9 +117,7 @@ const ActivityGraph = ({ activity }) => {
                     options={{
                         ...graphOptions,
                         plugins: {
-                            title: {
-                                text: 'Last 30 days',
-                            },
+                            title: titleOptions('Last 30 days'),
                         },
                     }}
                     data={{
