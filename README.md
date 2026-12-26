@@ -30,8 +30,7 @@ A full-stack tool for visualizing a developer's GitHub profile, showcasing contr
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/sssnehsingh/GITanalyze.git](https://github.com/sssnehsingh/GITanalyze.git)
-   cd GITanalyze
+   git clone https://github.com/sssnehsingh/GITanalyze.git
 ```
 
 2. **Install dependencies:**
