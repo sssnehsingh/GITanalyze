@@ -32,3 +32,35 @@ A full-stack tool for visualizing a developer's GitHub profile, showcasing contr
    ```bash
    git clone [https://github.com/sssnehsingh/GITanalyze.git](https://github.com/sssnehsingh/GITanalyze.git)
    cd GITanalyze
+```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment variables:**
+   Copy `.env.example` to `.env` in the root directory and fill in your values:
+   ```bash
+   cp .env.example .env
+   ```
+   ```env
+   GITHUB_TOKEN=your_github_personal_access_token
+   MONGODB_URI=your_mongodb_connection_string
+   BASE_URL=http://localhost:3000
+   ```
+
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Author
+
+- **Sneh Singh** — [@sssnehsingh](https://github.com/sssnehsingh)
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
