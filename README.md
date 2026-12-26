@@ -63,3 +63,7 @@ A full-stack tool for visualizing a developer's GitHub profile, showcasing contr
 ## License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+## Credits
+
+Based on [Gitglance](https://github.com/devxprite/gitglance) by Prateek (`devxprite`).
